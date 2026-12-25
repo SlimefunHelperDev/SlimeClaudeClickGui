@@ -1,0 +1,76 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = 'SlimefunHelperRelease'
+                url = 'https://github.com/SlimefunHelperDev/SlimefunHelper/releases/download'
+                patternLayout {
+                    artifact "v1.2.3/[module]-${project.minecraft_version}-1.2.3.1.[ext]"
+                }
+                metadataSources { artifact() }
+            }
+        }
+        filter {
+            includeVersion('com.github.m1919810', 'SlimefunHelper', '50bcf58')
+        }
+    }
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        url = 'https://repository.hanbings.io/proxy'
+    }
+    maven {
+        url = 'https://jitpack.io'
+    }
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${project.minecraft_version}") {
+        transitive = false
+    }
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Prefer the locally built SlimefunHelper jar when it exists, else the GitHub release.
+    def localSlimefunHelper = project.findProperty('slimefunhelper_local_jar')
+    if (localSlimefunHelper != null && file(localSlimefunHelper).isFile()) {
+        modImplementation files(localSlimefunHelper)
+    } else {
+        modImplementation "com.github.m1919810:SlimefunHelper:${project.slimefunhelper_version}"
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('fabric.mod.json') {
+        expand(
+                'version': project.version
+        )
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

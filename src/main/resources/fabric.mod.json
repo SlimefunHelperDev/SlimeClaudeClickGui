@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "slime-custom-clickgui",
+  "version": "${version}",
+  "name": "Slime Custom ClickGui",
+  "description": "A single-window ClickGui for SlimefunHelper: sidebar, module cards and a settings drawer.",
+  "authors": [
+    "matl114"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "slimefunhelper": [
+      "me.matl114.slimecustomclickgui.SlimePlugin"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21",
+    "java": ">=21",
+    "fabric-api": "*",
+    "slimefunhelper": ">=1.2.2.5"
+  }
+}
